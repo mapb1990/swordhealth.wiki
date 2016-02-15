@@ -10,7 +10,22 @@ A base de dados é construída e populada através de [migrações](https://gith
  
 ![eer](https://raw.githubusercontent.com/mapb1990/swordhealth/master/images/eer.png)
 
-# Comandos
+**Notas:**
+
+* O campo `users:role` define se um utilizador é um `administrador` ou um `profissional`. É a partir deste campo que são definidas as permissões de cada tipo de utilizador. Por ser um sistema pequeno as **abilities** foram definidas no [AuthServiceProvider](https://github.com/mapb1990/swordhealth/blob/master/app/Providers/AuthServiceProvider.php).
+* Os tipos dos campos da tabela `patients` são quase todos do tipo `text` devido à encriptação dos mesmos. Esta é feito no modelo (`gets/sets`).
+
+# [Comandos](https://github.com/mapb1990/swordhealth/tree/master/app/Console/Commands)
+
+Foram criados 3 comandos de suporte à instalação:
+
+* `app:install` - Install application
+* `app:refresh` - Refresh the application installation
+* `app:seed` - Populate the database
+
+**Nota:** o commando `app:seed`é automaticamente executado pelos outros dois.
+
+Foi também criado o comando `notify:rehabilitations` que é automaticamente executado 2 vezes por dia pelo [Task Scheduling](https://laravel.com/docs/5.2/scheduling) da framework.
 
 # API
 
