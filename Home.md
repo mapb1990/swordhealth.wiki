@@ -68,7 +68,10 @@ Foi também criado o comando `notify:rehabilitations` que é automaticamente exe
 * A API funciona à base de recursos e sub-recursos.
 * Cada recurso tem o seu próprio [controllador](https://github.com/mapb1990/swordhealth/tree/master/app/Http/Controllers/Api/v1).
 * É necessário estar autenticado para aceder à API.
-* As colecção são construídas por [transformers](https://github.com/mapb1990/swordhealth/tree/master/app/Transformers) onde para além dos atributos de cada entidade são adicionados campos de hypermedia.
+* As colecções são construídas por [transformers](https://github.com/mapb1990/swordhealth/tree/master/app/Transformers) onde para além dos atributos de cada entidade são adicionados campos de hypermedia.
+* As colecções são paginadas.
+* Foram utilizados os códigos HTTP nas respostas da API (200, 201, 403, 404, ...). 
+* [PostMan API Collection](https://github.com/mapb1990/swordhealth/blob/master/api.json) para testes
 
 ## Exemplos
 
@@ -244,3 +247,7 @@ Foi também criado o comando `notify:rehabilitations` que é automaticamente exe
     }
 }
 ```
+
+# Eventos
+
+Foi criado o evento [ProfessionalCreated](https://github.com/mapb1990/swordhealth/blob/master/app/Events/ProfessionalCreated.php) que é lançado após a criação de um novo profissional. Foi também criado o listener [ProfessionalEventListener](https://github.com/mapb1990/swordhealth/blob/master/app/Listeners/ProfessionalEventListener.php) que é executado após o lançamento do anterior evento e que responçavel pelo envio do token para a mudança de password do profissional.
