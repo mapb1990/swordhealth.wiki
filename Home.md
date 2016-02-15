@@ -15,6 +15,18 @@ A base de dados é construída e populada através de [migrações](https://gith
 * O campo `users:role` define se um utilizador é um `administrador` ou um `profissional`. É a partir deste campo que são definidas as permissões de cada tipo de utilizador. Por ser um sistema pequeno as **abilities** foram definidas no [AuthServiceProvider](https://github.com/mapb1990/swordhealth/blob/master/app/Providers/AuthServiceProvider.php).
 * Os tipos dos campos da tabela `patients` são quase todos do tipo `text` devido à encriptação dos mesmos. Esta é feito no modelo (`gets/sets`).
 
+## Utilizadores de teste
+
+Foram criados os seguintes utilizadores para testes:
+
+**Username:** admin@gmail.com
+**Password:** 123456
+**Role:** admin
+
+**Username:** prof@gmail.com
+**Password:** 123456
+**Role:** professional
+
 # [Comandos](https://github.com/mapb1990/swordhealth/tree/master/app/Console/Commands)
 
 Foram criados 3 comandos de suporte à instalação:
@@ -49,4 +61,186 @@ Foi também criado o comando `notify:rehabilitations` que é automaticamente exe
 |        | DELETE    | api/v1/clinics/{clinics}/professionals/{professionals}       | api.v1.clinics.professionals.destroy | App\Http\Controllers\Api\v1\ClinicProfessionalController@destroy | api        |
 |        | POST      | api/v1/password/reset                                        |                                      | App\Http\Controllers\Api\v1\PasswordController@reset             | api        |
 +--------+-----------+--------------------------------------------------------------+--------------------------------------+------------------------------------------------------------------+------------+
+```
+
+**Notas:**
+
+* A API funciona à base de recursos e sub-recursos.
+* Cada recurso tem o seu próprio [controllador](https://github.com/mapb1990/swordhealth/tree/master/app/Http/Controllers/Api/v1).
+* É necessário estar autenticado para aceder à API.
+* As colecção são construídas por [transformers](https://github.com/mapb1990/swordhealth/tree/master/app/Transformers) onde para além dos atributos de cada entidade são adicionados campos de hypermedia.
+
+## Exemplos
+
+### GET api/v1/clinics
+
+```javascript
+{
+    "data": [
+        {
+            "id": 1,
+            "name": "Clínica do Porto",
+            "created_at": "2016-02-15 20:27:33",
+            "updated_at": "2016-02-15 20:27:33",
+            "links": [
+                {
+                    "rel": "self",
+                    "uri": "clinics/1"
+                },
+                {
+                    "rel": "professionals",
+                    "uri": "clinics/1/professionals/"
+                },
+                {
+                    "rel": "patients",
+                    "uri": "clinics/1/patients/"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "name": "Ariana Pinheiro Lda",
+            "created_at": "2016-02-15 20:27:36",
+            "updated_at": "2016-02-15 20:27:36",
+            "links": [
+                {
+                    "rel": "self",
+                    "uri": "clinics/2"
+                },
+                {
+                    "rel": "professionals",
+                    "uri": "clinics/2/professionals/"
+                },
+                {
+                    "rel": "patients",
+                    "uri": "clinics/2/patients/"
+                }
+            ]
+        },
+        // ...
+    ],
+    "meta": {
+        "pagination": {
+            "total": 100,
+            "count": 20,
+            "per_page": 20,
+            "current_page": 1,
+            "total_pages": 5,
+            "links": {
+                "next": "http://localhost:8000/api/v1/clinics?page=2"
+            }
+        }
+    }
+}
+```
+
+### GET api/v1/clinics/1/patients
+
+```javascript
+{
+    "data": {
+        "id": 4,
+        "name": "Bruna Anna Mendes Faria Amaral",
+        "birthday": "1987-03-08",
+        "email": "Ines47@yahoo.com",
+        "clinic_id": 1,
+        "activated": true,
+        "created_at": "2016-02-15 20:27:36",
+        "updated_at": "2016-02-15 20:27:36",
+        "rehabilitations": {
+            "data": [
+                {
+                    "id": 12,
+                    "name": "Vero commodi.",
+                    "professional": {
+                        "id": 1,
+                        "name": "Dr. João Moura"
+                    },
+                    "started_at": "2016-02-15 20:28:33",
+                    "ended_at": "2016-02-24 22:49:40",
+                    "created_at": "2016-02-15 20:27:37",
+                    "updated_at": "2016-02-15 20:28:33",
+                    "links": [
+                        {
+                            "rel": "patients",
+                            "uri": "clinics/1/patients/4"
+                        },
+                        {
+                            "rel": "professionals",
+                            "uri": "clinics/1/professionals/1"
+                        }
+                    ]
+                },
+                {
+                    "id": 13,
+                    "name": "Quo debitis ex.",
+                    "professional": {
+                        "id": 1,
+                        "name": "Dr. João Moura"
+                    },
+                    "started_at": "2016-02-18 00:40:17",
+                    "ended_at": "2016-03-15 20:10:29",
+                    "created_at": "2016-02-15 20:27:37",
+                    "updated_at": "2016-02-15 20:27:37",
+                    "links": [
+                        {
+                            "rel": "patients",
+                            "uri": "clinics/1/patients/4"
+                        },
+                        {
+                            "rel": "professionals",
+                            "uri": "clinics/1/professionals/1"
+                        }
+                    ]
+                }
+            ]
+        },
+        "links": [
+            {
+                "rel": "self",
+                "uri": "clinics/1/patients/4/"
+            },
+            {
+                "rel": "clinics",
+                "uri": "clinics/1/"
+            }
+        ]
+    }
+}
+```
+
+### GET api/v1/clinics/1/professional/2
+
+```javascript
+{
+    "data": {
+        "id": 1,
+        "name": "Dr. João Moura",
+        "email": "prof@gmail.com",
+        "specialty": {
+            "id": 7,
+            "name": "Cirurgia Geral"
+        },
+        "created_at": "2016-02-15 20:27:33",
+        "updated_at": "2016-02-15 20:27:33",
+        "links": [
+            {
+                "rel": "self",
+                "uri": "clinics/1/professionals/1"
+            },
+            {
+                "rel": "clinics",
+                "uri": "clinics/1"
+            },
+            {
+                "rel": "specialty",
+                "uri": "specialties/7"
+            },
+            {
+                "rel": "user",
+                "uri": "users/2"
+            }
+        ]
+    }
+}
 ```
