@@ -250,4 +250,43 @@ Foi também criado o comando `notify:rehabilitations` que é automaticamente exe
 
 # Eventos
 
-Foi criado o evento [ProfessionalCreated](https://github.com/mapb1990/swordhealth/blob/master/app/Events/ProfessionalCreated.php) que é lançado após a criação de um novo profissional. Foi também criado o listener [ProfessionalEventListener](https://github.com/mapb1990/swordhealth/blob/master/app/Listeners/ProfessionalEventListener.php) que é executado após o lançamento do anterior evento e que responçavel pelo envio do token para a mudança de password do profissional.
+Foi criado o evento [ProfessionalCreated](https://github.com/mapb1990/swordhealth/blob/master/app/Events/ProfessionalCreated.php) que é lançado após a criação de um novo profissional. Foi também criado o listener [ProfessionalEventListener](https://github.com/mapb1990/swordhealth/blob/master/app/Listeners/ProfessionalEventListener.php) que é executado após o lançamento do anterior evento e que responsável pelo envio do token po email para a mudança de password do profissional.
+
+# Configurações
+
+As configurações da app são colocadas nas variáveis ambiente do SO ou no ficheito .env na raiz do projecto.
+
+## Exemplo
+
+```
+APP_ENV=local
+APP_DEBUG=true
+APP_KEY=peJMFWfst7oJdX6UL1G79uy1d7VutCZV
+
+DB_HOST=127.0.0.1
+DB_DATABASE=sword
+DB_USERNAME=root
+DB_PASSWORD=mysql
+
+CACHE_DRIVER=file
+SESSION_DRIVER=file
+QUEUE_DRIVER=sync
+
+MAIL_DRIVER=log
+MAIL_HOST=mailtrap.io
+MAIL_PORT=2525
+MAIL_USERNAME=null
+MAIL_PASSWORD=null
+MAIL_ENCRYPTION=null
+```
+
+**Nota:** Com o driver **log** para os email, estes são escritos num [ficheiro](https://github.com/mapb1990/swordhealth/tree/master/storage/logs) em vez de serem enviados. Útil para desenvolvimento.
+
+# Melhorias
+
+1. Criação de repositórios de dados (repository pattern)
+2. Criação de validadores específicos (services)
+3. Criação de contratos (interfaces) para cada entidade
+4. Criação de serviços (facades) que encapsulava o acesso aos repositórios e validadores.
+
+Desta forma não se acedia diretamente ao ORM para a obtenção dos dados e facilitava um futura possível migração/extensão do sistema.
