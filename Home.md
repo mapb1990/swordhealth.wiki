@@ -20,15 +20,15 @@ A base de dados é construída e populada através de [migrações](https://gith
 Foram criados os seguintes utilizadores para testes:
 
 ```
-**Username:** admin@gmail.com
-**Password:** 123456
-**Role:** admin
+Username: admin@gmail.com
+Password: 123456
+Role: admin
 ```
 
 ```
-**Username:** prof@gmail.com
-**Password:** 123456
-**Role:** professional
+Username: prof@gmail.com
+Password: 123456
+Role: professional
 ```
 
 # [Comandos](https://github.com/mapb1990/swordhealth/tree/master/app/Console/Commands)
